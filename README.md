@@ -64,7 +64,7 @@ pip install -r requirements.txt
 python convection.py --ra 1e5 --n 128     # one case, prints Nu, u_max, v_max …
 python convection.py --study --grids 32,64,128,256   # writes results.json
 python figures.py                         # docs/fields.png, docs/study.png
-pytest                                    # 7 tests, under a second
+pytest                                    # 8 tests, under a second
 ```
 
 The tests check the physics, not just the code:

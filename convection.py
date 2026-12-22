@@ -66,6 +66,9 @@ class Result:
 
 class Cavity:
     def __init__(self, ra: float, n: int = 64, pr: float = 0.71):
+        if n < 4 or n % 2:
+            raise ValueError("n must be even: the benchmark profiles are read on the mid-planes, "
+                             "which lie on cell faces only then")
         self.ra, self.n, self.pr = ra, n, pr
         self.h = 1.0 / n
         self.u = np.zeros((n + 1, n))        # x-velocity on vertical faces

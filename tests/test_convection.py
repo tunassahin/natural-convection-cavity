@@ -63,3 +63,9 @@ def test_richardson_recovers_second_order():
     p, f0 = richardson(*f)
     assert p == pytest.approx(2.0, abs=1e-9)
     assert f0 == pytest.approx(1.0, abs=1e-12)
+
+
+def test_odd_grids_are_rejected():
+    """An odd n has no cell faces at x = 0.5, so u_max would be read beside the mid-plane."""
+    with pytest.raises(ValueError):
+        Cavity(1e3, 33)
