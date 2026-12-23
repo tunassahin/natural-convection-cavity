@@ -3,11 +3,11 @@
 [![tests](https://github.com/tunassahin/natural-convection-cavity/actions/workflows/tests.yml/badge.svg)](https://github.com/tunassahin/natural-convection-cavity/actions/workflows/tests.yml)
 [![figures](https://github.com/tunassahin/natural-convection-cavity/actions/workflows/figures.yml/badge.svg)](https://github.com/tunassahin/natural-convection-cavity/actions/workflows/figures.yml)
 
-Buoyancy-driven flow of air in a square cavity with one hot and one cold wall, solved from scratch and validated against the classic **de Vahl Davis (1983)** benchmark for Ra = 10³–10⁶. It is also checked against the high-accuracy pseudo-spectral results of **Le Quéré (1991)** at Ra = 10⁶ and 10⁷.
+Air in a square cavity with one hot and one cold wall, and no fan. This is my own solver for it, compared with the de Vahl Davis (1983) benchmark for Ra = 10³–10⁶ and with the pseudo-spectral results of Le Quéré (1991) at Ra = 10⁶ and 10⁷.
 
 ![Isotherms and streamlines for four Rayleigh numbers](docs/fields.png)
 
-This is the textbook model behind the passive cooling of sealed electronics enclosures, double-glazed windows and solar collectors. Only the temperature difference moves the air: there is no fan. As the Rayleigh number grows, the flow turns into thin boundary layers on the hot and cold walls around a stably stratified core, and heat transfer rises roughly as Ra^0.3.
+This is the textbook model behind the passive cooling of sealed electronics enclosures, double-glazed windows and solar collectors. As the Rayleigh number grows, the flow turns into thin boundary layers on the hot and cold walls around a stably stratified core, and heat transfer rises roughly as Ra^0.3.
 
 ## Results
 
@@ -50,11 +50,11 @@ Non-dimensional Boussinesq equations, with length scaled by the side L, velocity
 
 with T = 1 on the left wall, T = 0 on the right, adiabatic top and bottom, no slip everywhere, and Pr = 0.71 (air).
 
-- **Staggered (MAC) grid**: pressure and temperature at cell centres, velocities on faces. This keeps pressure and velocity coupled without checkerboard modes.
-- **Second-order central differences** in conservative form for advection and diffusion. Ghost cells enforce no slip, the wall temperatures and zero heat flux.
-- **Chorin projection** with explicit time marching. The time step is limited by diffusion, the CFL condition and the forward-Euler limit for central advection.
-- **Exact pressure Poisson solve with a discrete cosine transform.** The Neumann-boundary Laplacian on the MAC grid is diagonal in the DCT-II basis, so each projection costs O(N² log N), with no iterative solver and no convergence tolerance.
-- **Wall heat flux** from a second-order one-sided stencil; **peak velocities** located with a parabolic fit through the three samples around the maximum.
+- Staggered (MAC) grid: pressure and temperature at cell centres, velocities on faces. This keeps pressure and velocity coupled without checkerboard modes.
+- Second-order central differences in conservative form for advection and diffusion. Ghost cells enforce no slip, the wall temperatures and zero heat flux.
+- Chorin projection with explicit time marching. The time step is limited by diffusion, the CFL condition and the forward-Euler limit for central advection.
+- Exact pressure Poisson solve with a discrete cosine transform. The Neumann-boundary Laplacian on the MAC grid is diagonal in the DCT-II basis, so each projection costs O(N² log N), with no iterative solver and no convergence tolerance.
+- Wall heat flux from a second-order one-sided stencil; peak velocities located with a parabolic fit through the three samples around the maximum.
 - Runs to steady state (max |∂T/∂t| < 10⁻⁴). A 256² run takes about two minutes on two CPU cores.
 
 ## Run it
@@ -67,7 +67,7 @@ python figures.py                         # docs/fields.png, docs/study.png
 pytest                                    # 8 tests, under a second
 ```
 
-The tests check the physics, not just the code:
+What the tests check:
 
 - no buoyancy gives pure conduction (Nu = 1 to machine precision);
 - the projection leaves the velocity divergence-free;
